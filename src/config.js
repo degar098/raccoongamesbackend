@@ -8,6 +8,6 @@ if (!TOKEN_SECRET) {
 
 export const cookieOptions = () => (
     process.env.ENVIRONMENT === 'local'
-        ? { sameSite: 'lax' }
-        : { sameSite: 'none', secure: true }
+        ? { sameSite: 'lax', httpOnly: true }
+        : { sameSite: 'none', secure: true, httpOnly: true }
 );
