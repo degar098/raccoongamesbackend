@@ -1,6 +1,6 @@
 # RaccoonGames · API REST
 
-API del e-commerce **RaccoonGames**, una tienda en línea de videojuegos físicos (nuevos y seminuevos) y códigos digitales para PlayStation, Xbox, Nintendo y Steam.
+API del e-commerce **RaccoonGames**, una tienda en línea de videojuegos: físicos (nuevos y seminuevos) y digitales para PlayStation, Xbox y Nintendo, y códigos digitales para Steam.
 
 **Demo:** [raccoongamesfrontend.onrender.com](https://raccoongamesfrontend.onrender.com) · **API:** [raccoongamesbackend.onrender.com](https://raccoongamesbackend.onrender.com/health) · **Frontend:** [degar098/raccoongamesfrontend](https://github.com/degar098/raccoongamesfrontend)
 
@@ -26,7 +26,7 @@ API del e-commerce **RaccoonGames**, una tienda en línea de videojuegos físico
 ## Seguridad
 
 - Cabeceras HTTP con **Helmet** (CSP, HSTS, `frameguard`, `noSniff`, `Referrer-Policy`) y `Permissions-Policy`.
-- **Rate limiting** con `express-rate-limit`.
+- **Rate limiting** por visitante con `express-rate-limit`, configurado para funcionar detrás del proxy de Render.
 - **Sanitización** de entradas contra inyección NoSQL.
 - **Validación** de todos los cuerpos de petición con **Zod** y de los IDs de MongoDB en las rutas.
 - **CORS** restringido al dominio del frontend, con credenciales.
@@ -123,6 +123,7 @@ MONGODB_URL=mongodb://127.0.0.1/raccongames
 TOKEN_SECRET=una_clave_secreta_larga
 BASE_URL_FRONTEND=http://localhost:5173
 RATE_LIMIT_MAX=100
+TRUST_PROXY=0
 
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=

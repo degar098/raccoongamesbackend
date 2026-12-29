@@ -19,6 +19,9 @@ const genero = z.string('Género del producto requerido').trim()
 
 export const checkProductRules = (data) => {
     const errors = [];
+    if (data.plataforma === 'steam' && data.formato !== 'digital') {
+        errors.push('Los juegos de Steam solo pueden ser digitales');
+    }
     if (data.formato === 'digital' && data.condicion === 'seminuevo') {
         errors.push('Un juego digital no puede ser seminuevo');
     }
